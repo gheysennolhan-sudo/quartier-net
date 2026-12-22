@@ -75,7 +75,7 @@ $('f').addEventListener('submit',v=>{v.preventDefault();const t='Bonjour Nolhan,
 @media(prefers-reduced-motion:reduce){.bt:hover,.bt:active{transform:none}}
 </style>
 <script id="mvt-js">
-(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||!Element.prototype.animate)return;
+(()=>{if(!Element.prototype.animate)return;const go=()=>{
 const R=document.documentElement,q=(s,e=document)=>e.querySelector(s),a=(s,e=document)=>[...e.querySelectorAll(s)],V=q('.hero .vitrine'),N='http://www.w3.org/2000/svg';if(!V)return;R.classList.add('mvt');
 const el=(t,o,p)=>{const n=document.createElementNS(N,t);for(const k in o)n.setAttribute(k,o[k]);p&&p.append(n);return n};
 /* repérage des pièces du dessin */
@@ -121,6 +121,10 @@ const C=q('.tel'),I=C&&q('iframe',C);if(I){let stop=false;const fin=()=>stop=tru
 vu(C,async()=>{C.animate([{transform:'translateY(46px) rotate(-3deg)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.9,.2,1)'});try{for(let i=0;i<40&&!(I.contentDocument&&I.contentDocument.getElementById('tarifs'));i++)await new Promise(r=>setTimeout(r,150));const w=I.contentWindow,d=I.contentDocument;['pointerdown','wheel','touchstart','keydown'].forEach(k=>w.addEventListener(k,fin,{passive:true}));
 const va=(y,ms)=>new Promise(r=>{const y0=w.scrollY,t0=performance.now(),f=t=>{if(stop)return r();const x=Math.min(1,Math.max(0,(t-t0)/ms)),z=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;w.scrollTo({top:y0+(y-y0)*z,behavior:'instant'});x<1?requestAnimationFrame(f):r()};requestAnimationFrame(f)}),dort=t=>new Promise(r=>setTimeout(r,t)),haut=i=>d.getElementById(i).getBoundingClientRect().top+w.scrollY-68;
 await dort(900);await va(haut('tarifs'),1500);await dort(1500);await va(haut('infos'),1500);await dort(1100);await va(haut('contact'),1300);await dort(1500);await va(0,1500)}catch(e){}},.5)}
+};
+/* animations réduites sur l'appareil : rien ne bouge sans un clic */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)return go();
+const h=document.querySelector('.hero .t');if(!h)return;const b=document.createElement('button');b.type='button';b.textContent='Voir la boutique s’animer';b.style.cssText='display:block;margin-top:16px;padding:8px 0;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer';b.onclick=()=>{b.remove();go()};h.append(b)
 })();
 </script>
 </body></html>
